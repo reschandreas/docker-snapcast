@@ -1,9 +1,10 @@
 name: Publish Docker image
 
 on:
-  schedule:
-    # Create monthly build
-    - cron: '30 1 1 * *'
+# commented out because it's not possible on forks
+#  schedule:
+#    # Create monthly build
+#    - cron: '30 1 1 * *'
   release:
     types: [published, created]
   push:
@@ -85,6 +86,7 @@ jobs:
           #cache-from: type=gha
           #cache-to: type=gha,mode=max
           no-cache: true
+          platforms: linux/amd64,linux/arm64
 
       - name: Build and push Docker image with Airplay-2 support
         id: build-and-push-airplay2
@@ -100,6 +102,7 @@ jobs:
           #cache-from: type=gha
           #cache-to: type=gha,mode=max
           no-cache: true
+          platforms: linux/amd64,linux/arm64
 
       # Sign the resulting Docker image digest except on PRs.
       # This will only write to the public Rekor transparency log when the Docker
